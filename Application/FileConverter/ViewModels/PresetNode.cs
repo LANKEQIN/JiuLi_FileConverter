@@ -78,17 +78,17 @@ namespace FileConverter.ViewModels
                 {
                     if (string.IsNullOrEmpty(this.Name))
                     {
-                        return "The preset name can't be empty.";
+                        return "预设名称不能为空。";
                     }
 
                     if (this.Name.Contains(";"))
                     {
-                        return "The preset name can't contains the character ';'.";
+                        return "预设名称不能包含字符 ';'。";
                     }
 
                     if (this.Name.Contains("/"))
                     {
-                        return "The preset name can't contains the character '/'.";
+                        return "预设名称不能包含字符 '/'。";
                     }
 
                     if (this.Parent != null)
@@ -96,7 +96,7 @@ namespace FileConverter.ViewModels
                         int count = this.Parent.Children.Count(node => node.Name == this.Name);
                         if (count > 1)
                         {
-                            return "The preset name is already used.";
+                            return "预设名称已被使用。";
                         }
                     }
                 }
@@ -168,7 +168,7 @@ namespace FileConverter.ViewModels
                         string sampleOutputFilePath = this.Preset.GenerateOutputFilePath(FileConverter.Properties.Resources.OutputFileNameTemplateSample, 1, 3);
                         if (string.IsNullOrEmpty(sampleOutputFilePath))
                         {
-                            return "The output filename template must produce a non empty result.";
+                            return "输出文件名模板不能生成空路径。";
                         }
 
                         if (!PathHelpers.IsPathValid(sampleOutputFilePath))
@@ -177,14 +177,14 @@ namespace FileConverter.ViewModels
                             // Drive letter.
                             if (!PathHelpers.IsPathDriveLetterValid(sampleOutputFilePath))
                             {
-                                return "The output filename template must define a root (for example c:\\, use (p) to use the input file path).";
+                                return "输出文件名模板必须指定根路径（例如 c:\\，可使用 (p) 引用输入文件路径）。";
                             }
 
                             // File name.
                             string filename = PathHelpers.GetFileName(sampleOutputFilePath);
                             if (filename == null)
                             {
-                                return "The output file name must not be empty (use (f) to use the name of the input file).";
+                                return "输出文件名不能为空（可使用 (f) 引用输入文件名）。";
                             }
 
                             char[] invalidFileNameChars = System.IO.Path.GetInvalidFileNameChars();
@@ -192,7 +192,7 @@ namespace FileConverter.ViewModels
                             {
                                 if (filename.Contains(invalidFileNameChars[index]))
                                 {
-                                    return "The output file name must not contains the character '" + invalidFileNameChars[index] + "'.";
+                                    return "输出文件名不能包含字符 '" + invalidFileNameChars[index] + "'。";
                                 }
                             }
 
@@ -203,12 +203,12 @@ namespace FileConverter.ViewModels
                             {
                                 if (string.IsNullOrEmpty(path))
                                 {
-                                    return "The output directory name must not be empty (use (d0), (d1), ... to use the name of the parent directories of the input file).";
+                                    return "输出目录名不能为空（可使用 (d0)、(d1)……引用输入文件所在的上级目录）。";
                                 }
 
                                 if (path.Contains(invalidPathChars[index]))
                                 {
-                                    return "The output directory name must not contains the character '" + invalidPathChars[index] + "'.";
+                                    return "输出目录名不能包含字符 '" + invalidPathChars[index] + "'。";
                                 }
                             }
 
@@ -218,11 +218,11 @@ namespace FileConverter.ViewModels
                                 string directoryName = directories[index];
                                 if (string.IsNullOrEmpty(directoryName))
                                 {
-                                    return "The output directory name must not be empty (use (d0), (d1), ... to use the name of the parent directories of the input file).";
+                                    return "输出目录名不能为空（可使用 (d0)、(d1)……引用输入文件所在的上级目录）。";
                                 }
                             }
 
-                            return "The output filename template is invalid";
+                            return "输出文件名模板无效。";
                         }
                     }
 

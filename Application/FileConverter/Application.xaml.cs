@@ -47,7 +47,7 @@ namespace FileConverter
         private bool isSessionEnding;
         private bool verbose;
         private bool showSettings;
-        private bool showHelp;
+        private bool showHome;
 
         [DllImport("kernel32.dll")]
         static extern bool AttachConsole(uint dwProcessId);
@@ -57,6 +57,11 @@ namespace FileConverter
         public event EventHandler<ApplicationTerminateArgs> OnApplicationTerminate;
 
         public static Version ApplicationVersion => Application.Version;
+
+        /// <summary>
+        /// 启动时通过命令行传入的文件（例如把文件拖到 exe 上），打开主界面后自动加入转换列表。
+        /// </summary>
+        public List<string> InitialFilePaths { get; } = new List<string>();
 
         public static bool IsInAdmininstratorPrivileges
         {
@@ -95,9 +100,9 @@ namespace FileConverter
             // Navigate to the wanted view.
             INavigationService navigationService = Ioc.Default.GetRequiredService<INavigationService>();
 
-            if (this.showHelp)
+            if (this.showHome)
             {
-                navigationService.Show(Pages.Help);
+                navigationService.Show(Pages.Home);
                 return;
             }
 
@@ -209,6 +214,7 @@ namespace FileConverter
             INavigationService navigationService = Ioc.Default.GetRequiredService<INavigationService>();
 
             navigationService.RegisterPage<HelpWindow>(Pages.Help, false, true);
+            navigationService.RegisterPage<HomeWindow>(Pages.Home, false, true);
             navigationService.RegisterPage<MainWindow>(Pages.Main, false, true);
             navigationService.RegisterPage<SettingsWindow>(Pages.Settings, true, true);
             navigationService.RegisterPage<DiagnosticsWindow>(Pages.Diagnostics, true, false);
@@ -238,8 +244,8 @@ namespace FileConverter
 
             if (args.Length == 1)
             {
-                // Display help windows to explain that this application is a context menu extension.
-                this.showHelp = true;
+                // 直接启动时显示格式转换主界面。
+                this.showHome = true;
                 return;
             }
 
@@ -385,6 +391,14 @@ namespace FileConverter
 
         private void RunConversions(List<string> filePaths, string conversionPresetName)
         {
+            if (string.IsNullOrEmpty(conversionPresetName) && filePaths != null && filePaths.Count > 0)
+            {
+                // 没有指定转换预设时，打开主界面并把这些文件加入转换列表。
+                this.showHome = true;
+                this.InitialFilePaths.AddRange(filePaths);
+                return;
+            }
+
             ISettingsService settingsService = Ioc.Default.GetRequiredService<ISettingsService>();
             if (settingsService.Settings == null)
             {

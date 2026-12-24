@@ -1,0 +1,12 @@
+<Project>
+  <!--
+    当机器上没有安装 .NET Framework 4.8 开发人员工具包（缺少 al.exe）时，
+    跳过各语言卫星资源程序集的生成，主程序仍然可以正常编译和运行。
+    安装开发人员工具包后此文件不会被导入，多语言资源会正常生成。
+  -->
+  <Target Name="GenerateSatelliteAssemblies">
+    <ItemGroup>
+      <IntermediateSatelliteAssembliesWithTargetPath Remove="@(IntermediateSatelliteAssembliesWithTargetPath)" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -50,7 +50,20 @@ namespace FileConverterExtension
             {
                 if (string.IsNullOrEmpty(PathHelpers.fileConverterPath))
                 {
-                    PathHelpers.fileConverterPath = PathHelpers.FileConverterRegistryKey.GetValue("Path") as string;
+                    try
+                    {
+                        PathHelpers.fileConverterPath = PathHelpers.FileConverterRegistryKey.GetValue("Path") as string;
+                    }
+                    catch (Exception)
+                    {
+                        PathHelpers.fileConverterPath = null;
+                    }
+
+                    if (string.IsNullOrEmpty(PathHelpers.fileConverterPath))
+                    {
+                        // 未安装（注册表没有配置）时回退到当前程序所在目录，方便直接运行编译输出目录中的程序。
+                        PathHelpers.fileConverterPath = System.Reflection.Assembly.GetExecutingAssembly().Location;
+                    }
                 }
 
                 return PathHelpers.fileConverterPath;

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <SkipSatelliteAssemblies Condition="'$(SkipSatelliteAssemblies)' == '' and !Exists('$(TargetFrameworkSDKToolsDirectory)al.exe')">true</SkipSatelliteAssemblies>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)SkipSatelliteAssemblies.targets" Condition="'$(SkipSatelliteAssemblies)' == 'true'" />
+</Project>

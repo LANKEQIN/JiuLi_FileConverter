@@ -594,8 +594,8 @@ namespace FileConverter.ViewModels
         {
             OpenFileDialog openFileDialog = new OpenFileDialog
             {
-                Title = "Import presets",
-                Filter = "Preset file (*.xml)|*.xml",
+                Title = Properties.Resources.ImportPresets,
+                Filter = $"{Properties.Resources.Preset} (*.xml)|*.xml",
                 InitialDirectory = this.ImportDirectoryPath,
             };
 
@@ -651,8 +651,8 @@ namespace FileConverter.ViewModels
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog
             {
-                Title = "Export selected preset or folder",
-                Filter = "Preset file (*.xml)|*.xml",
+                Title = Properties.Resources.ExportSelectedPresets,
+                Filter = $"{Properties.Resources.Preset} (*.xml)|*.xml",
                 InitialDirectory = this.ImportDirectoryPath,
             };
 

@@ -127,7 +127,7 @@
     <value>转换成功时的操作</value>
   </data>
   <data name="AddNewPreset" xml:space="preserve">
-    <value>新的预设</value>
+    <value>新建预设</value>
   </data>
   <data name="Application" xml:space="preserve">
     <value>应用</value>
@@ -136,7 +136,7 @@
     <value>音频</value>
   </data>
   <data name="AutomaticallyCheckForUpdates" xml:space="preserve">
-    <value>File Converter 启动时自动检查更新</value>
+    <value>玖狸文件转换器启动时自动检查更新</value>
   </data>
   <data name="AutomaticallyExitWhenAllConversionsFinished" xml:space="preserve">
     <value>所有转换完成后自动退出</value>
@@ -163,7 +163,7 @@
     <value>日志</value>
   </data>
   <data name="DocumentationButtonDescription" xml:space="preserve">
-    <value>打开文件</value>
+    <value>打开文档</value>
   </data>
   <data name="DonateButtonTitle" xml:space="preserve">
     <value>捐赠</value>
@@ -172,10 +172,10 @@
     <value>如果你喜欢，别忘了鼓励我的工作^_^</value>
   </data>
   <data name="DownloadAndInstallButtonDescription" xml:space="preserve">
-    <value>此更新将在后台下载，并在 File Converter 退出后立即开始安装。</value>
+    <value>此更新将在后台下载，并在玖狸文件转换器退出后立即开始安装。</value>
   </data>
   <data name="DownloadAndInstallButtonTitle" xml:space="preserve">
-    <value>当我退出 File Converter 时安装</value>
+    <value>退出玖狸文件转换器时安装</value>
   </data>
   <data name="Encoding" xml:space="preserve">
     <value>正在编码：</value>
@@ -184,13 +184,13 @@
     <value>编码速度：</value>
   </data>
   <data name="FileConverterStartHelp1" xml:space="preserve">
-    <value>File Converter 是一个 Shell 扩展。</value>
+    <value>玖狸文件转换器是一个 Shell 扩展。</value>
   </data>
   <data name="FileConverterStartHelp2" xml:space="preserve">
     <value>这意味着它被集成在 Windows 资源管理器中。</value>
   </data>
   <data name="FileConverterStartHelp3" xml:space="preserve">
-    <value>要使用 File Converter，请打开资源管理器并右击任意文件显示上下文菜单，您可以找到 File Converter 的一些命令（请查阅 readme 文件中列出的可兼容的文件格式）。</value>
+    <value>要使用玖狸文件转换器，请打开资源管理器并右击任意文件显示上下文菜单，您可以找到玖狸文件转换器的命令（请查阅 readme 文件中列出的可兼容的文件格式）。</value>
   </data>
   <data name="FileNameTemplate" xml:space="preserve">
     <value>文件名模板</value>
@@ -202,7 +202,7 @@
     <value>打开 GitHub 项目页面</value>
   </data>
   <data name="Help" xml:space="preserve">
-    <value>帮助？</value>
+    <value>帮助</value>
   </data>
   <data name="InputExample" xml:space="preserve">
     <value>输入示例</value>
@@ -214,16 +214,16 @@
     <value>删除</value>
   </data>
   <data name="InputPostConversionActionMoveInArchiveFolderName" xml:space="preserve">
-    <value>移动到压缩包中</value>
+    <value>移动到归档文件夹</value>
   </data>
   <data name="InputPostConversionActionNoneName" xml:space="preserve">
     <value>无</value>
   </data>
   <data name="InstallButtonDescription" xml:space="preserve">
-    <value>更新下载完成。现在可退出 File Converter 并安装更新。</value>
+    <value>更新下载完成。现在可退出玖狸文件转换器并安装更新。</value>
   </data>
   <data name="InstallButtonTitle" xml:space="preserve">
-    <value>当我退出 File Converter 时安装</value>
+    <value>退出玖狸文件转换器时安装</value>
   </data>
   <data name="IssueButtonDescription" xml:space="preserve">
     <value>报告问题</value>
@@ -247,7 +247,7 @@
     <value>逆时针旋转 90°</value>
   </data>
   <data name="Ok" xml:space="preserve">
-    <value>Ok</value>
+    <value>确定</value>
   </data>
   <data name="OneEightyDegreesRotationTitle" xml:space="preserve">
     <value>180°</value>
@@ -278,7 +278,7 @@
 (p:v): 视频
 (p:p): 图片
 
-使用 maj 表示大写</value>
+在占位符后加 maj 表示转为大写</value>
   </data>
   <data name="OutputFormat" xml:space="preserve">
     <value>输出格式</value>
@@ -293,7 +293,7 @@
     <value>质量：</value>
   </data>
   <data name="RecommendedBitrateRangeInBlue" xml:space="preserve">
-    <value>建议蓝光比特率范围</value>
+    <value>蓝色区域为推荐比特率范围</value>
   </data>
   <data name="RemoveSelectedPreset" xml:space="preserve">
     <value>删除</value>
@@ -305,7 +305,7 @@
     <value>保存</value>
   </data>
   <data name="Scale" xml:space="preserve">
-    <value>范围：</value>
+    <value>缩放：</value>
   </data>
   <data name="SeeChangeLog" xml:space="preserve">
     <value>请参阅更改日志……</value>
@@ -323,13 +323,13 @@
     <value>顺时针旋转 90°</value>
   </data>
   <data name="UpgradeAvailable" xml:space="preserve">
-    <value>File Converter 有可用更新。墙裂建议您尽快安装最新版本！</value>
+    <value>玖狸文件转换器有可用更新，强烈建议您尽快安装最新版本！</value>
   </data>
   <data name="UpgradeDownloadInProgress" xml:space="preserve">
     <value>正在下载升级包……</value>
   </data>
   <data name="UpgradeWindowTitle" xml:space="preserve">
-    <value>File Converter 更新</value>
+    <value>玖狸文件转换器更新</value>
   </data>
   <data name="VideoEncodingQualityTooltip" xml:space="preserve">
     <value>定义“文件大小”与“视频质量”的比重。较小的比重可以让您的文件占用更小，较大的比重可以让您的视频质量更高。</value>
@@ -368,16 +368,16 @@
     <value>视频</value>
   </data>
   <data name="Wav16bitsDescription" xml:space="preserve">
-    <value>带符号的16位低位编址 PCM</value>
+    <value>16 位有符号 PCM（小端）</value>
   </data>
   <data name="Wav24bitsDescription" xml:space="preserve">
-    <value>带符号的24位低位编址 PCM</value>
+    <value>24 位有符号 PCM（小端）</value>
   </data>
   <data name="Wav32bitsDescription" xml:space="preserve">
-    <value>带符号的32位低位编址 PCM</value>
+    <value>32 位有符号 PCM（小端）</value>
   </data>
   <data name="Wav8bitsDescription" xml:space="preserve">
-    <value>带符号的8位低位编址 PCM</value>
+    <value>8 位有符号 PCM（小端）</value>
   </data>
   <data name="ZeroDegreesRotationTitle" xml:space="preserve">
     <value>无</value>
@@ -467,7 +467,7 @@
     <value>无法检索到输入路径的驱动器号。</value>
   </data>
   <data name="ErrorFailToRetrieveTrackNumber" xml:space="preserve">
-    <value>无法中cda输入路径检索轨道编号。</value>
+    <value>无法从 CDA 输入路径检索轨道编号。</value>
   </data>
   <data name="ErrorFailToUseCDDriveOpen" xml:space="preserve">
     <value>无法使用 CD 驱动器，因为它已被打开。</value>
@@ -506,7 +506,7 @@
     <value>本程序的发布是希望它有用，但不提供任何担保。有关更多详细信息，请参阅GNU通用公共许可证（可在安装文件夹中找到：License.md）。</value>
   </data>
   <data name="ApplicationIsTerminating" xml:space="preserve">
-    <value>应用程序正在关闭。The application is terminating.</value>
+    <value>应用程序正在关闭。</value>
   </data>
   <data name="ApplicationWillTerminateInMultipleSeconds" xml:space="preserve">
     <value>应用程序将在 {0} 秒后自动关闭。</value>
@@ -542,13 +542,13 @@
     <value>要转换 Word 文档，必须安装 Microsoft Word。</value>
   </data>
   <data name="WebsiteButtonDescription" xml:space="preserve">
-    <value>打开 File Converter 网址</value>
+    <value>打开玖狸文件转换器官网</value>
   </data>
   <data name="ErrorDuringJobInitialization" xml:space="preserve">
     <value>转换任务初始化时出错。</value>
   </data>
   <data name="CreateANewFolder" xml:space="preserve">
-    <value>新文件夹</value>
+    <value>新建文件夹</value>
   </data>
   <data name="DefaultFolderName" xml:space="preserve">
     <value>新文件夹</value>
@@ -587,9 +587,33 @@
     <value>错误</value>
   </data>
   <data name="ErrorCantLoadSettings" xml:space="preserve">
-    <value>无法加载 File Converter 用户设置。您想恢复默认设置吗？</value>
+    <value>无法加载玖狸文件转换器用户设置。您想恢复默认设置吗？</value>
   </data>
   <data name="CopyFilesInClipboardAfterConversion" xml:space="preserve">
     <value>转换后将文件复制到剪贴板</value>
+  </data>
+  <data name="HardwareAccelerationMode" xml:space="preserve">
+    <value>硬件加速模式</value>
+  </data>
+  <data name="HardwareAccelerationModeOffName" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="HardwareAccelerationModeCUDAName" xml:space="preserve">
+    <value>CUDA（Nvidia）</value>
+  </data>
+  <data name="HardwareAccelerationModeAMFName" xml:space="preserve">
+    <value>Advanced Media Framework（AMD）</value>
+  </data>
+  <data name="HardwareAccelerationModeD3D11Name" xml:space="preserve">
+    <value>Direct3D 11</value>
+  </data>
+  <data name="HardwareAccelerationModeDXVA2Name" xml:space="preserve">
+    <value>Direct3D 9/DXVA2</value>
+  </data>
+  <data name="HardwareAccelerationModeOpenCLName" xml:space="preserve">
+    <value>OpenCL</value>
+  </data>
+  <data name="HardwareAccelerationModeVulkanName" xml:space="preserve">
+    <value>Vulkan</value>
   </data>
 </root>

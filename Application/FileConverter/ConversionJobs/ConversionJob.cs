@@ -369,6 +369,14 @@ namespace FileConverter.ConversionJobs
 
         public virtual void Cancel()
         {
+            if (this.State == ConversionState.Ready)
+            {
+                // 排队中的任务尚未开始转换，直接标记为已取消。
+                this.CancelIsRequested = true;
+                this.ConversionFailed(Properties.Resources.ErrorCanceled);
+                return;
+            }
+
             if (!this.IsCancelable())
             {
                 return;
