@@ -28,11 +28,11 @@ namespace FileConverter.ViewModels
     /// </summary>
     public class ConversionTaskItem : ObservableObject
     {
-        private static readonly Brush PendingStatusBrush = CreateFrozenBrush("#64748B");
-        private static readonly Brush ActiveStatusBrush = CreateFrozenBrush("#F97316");
-        private static readonly Brush DoneStatusBrush = CreateFrozenBrush("#059669");
-        private static readonly Brush FailedStatusBrush = CreateFrozenBrush("#DC2626");
-        private static readonly Brush CanceledStatusBrush = CreateFrozenBrush("#94A3B8");
+        private static readonly Brush PendingStatusBrush = CreateFrozenBrush("#5D5D5D");
+        private static readonly Brush ActiveStatusBrush = CreateFrozenBrush("#0067C0");
+        private static readonly Brush DoneStatusBrush = CreateFrozenBrush("#0F7B0F");
+        private static readonly Brush FailedStatusBrush = CreateFrozenBrush("#C42B1C");
+        private static readonly Brush CanceledStatusBrush = CreateFrozenBrush("#8A8A8A");
 
         private readonly Action<ConversionTaskItem> removeAction;
         private readonly string inputCategory;
@@ -61,7 +61,6 @@ namespace FileConverter.ViewModels
             this.FileExtensionText = extension.TrimStart('.').ToUpperInvariant();
 
             this.FileSizeText = this.ComputeFileSizeText(inputFilePath);
-            this.CategoryBrush = this.CreateCategoryBrush(inputCategory);
         }
 
         public event EventHandler StateChanged;
@@ -80,8 +79,6 @@ namespace FileConverter.ViewModels
 
         public string OutputFilePath => this.job != null ? this.job.OutputFilePath : string.Empty;
 
-        public Brush CategoryBrush { get; }
-
         public OutputType TargetOutputType => this.targetOutputType;
 
         public string TargetFormatText
@@ -99,24 +96,6 @@ namespace FileConverter.ViewModels
             {
                 OutputFormatInfo format = FormatCatalog.Find(this.targetOutputType);
                 return format != null ? format.Description : string.Empty;
-            }
-        }
-
-        public Brush TargetBrush
-        {
-            get
-            {
-                OutputFormatInfo format = FormatCatalog.Find(this.targetOutputType);
-                return format != null ? format.AccentBrush : ActiveStatusBrush;
-            }
-        }
-
-        public Brush TargetLightBrush
-        {
-            get
-            {
-                OutputFormatInfo format = FormatCatalog.Find(this.targetOutputType);
-                return format != null ? format.AccentLightBrush : ActiveStatusBrush;
             }
         }
 
@@ -246,8 +225,6 @@ namespace FileConverter.ViewModels
             this.OnPropertyChanged(nameof(this.TargetOutputType));
             this.OnPropertyChanged(nameof(this.TargetFormatText));
             this.OnPropertyChanged(nameof(this.TargetDescription));
-            this.OnPropertyChanged(nameof(this.TargetBrush));
-            this.OnPropertyChanged(nameof(this.TargetLightBrush));
         }
 
         public void SetEditable(bool editable)
@@ -412,30 +389,6 @@ namespace FileConverter.ViewModels
             catch (Exception)
             {
                 return string.Empty;
-            }
-        }
-
-        private Brush CreateCategoryBrush(string category)
-        {
-            switch (category)
-            {
-                case Helpers.InputCategoryNames.Video:
-                    return CreateFrozenBrush("#3B82F6");
-
-                case Helpers.InputCategoryNames.Audio:
-                    return CreateFrozenBrush("#F97316");
-
-                case Helpers.InputCategoryNames.Image:
-                    return CreateFrozenBrush("#10B981");
-
-                case Helpers.InputCategoryNames.AnimatedImage:
-                    return CreateFrozenBrush("#EC4899");
-
-                case Helpers.InputCategoryNames.Document:
-                    return CreateFrozenBrush("#8B5CF6");
-
-                default:
-                    return CreateFrozenBrush("#64748B");
             }
         }
 

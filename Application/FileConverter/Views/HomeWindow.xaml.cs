@@ -22,7 +22,7 @@ namespace FileConverter.Views
                 MessageBoxResult result = MessageBox.Show(
                     this,
                     "文件正在转换中，退出将中止正在进行的转换，确定要退出吗？",
-                    "玖狸文件转换器",
+                    "玖璃文件转换器",
                     MessageBoxButton.YesNo,
                     MessageBoxImage.Question);
 
