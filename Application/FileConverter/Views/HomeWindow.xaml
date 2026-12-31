@@ -367,6 +367,124 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- 导出参数面板：参数名 -->
+        <Style x:Key="ParamLabelStyle" TargetType="TextBlock">
+            <Setter Property="Width" Value="68" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource FluentTextSecondaryBrush}" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+        </Style>
+
+        <!-- 导出参数面板：参数值说明 -->
+        <Style x:Key="ParamUnitStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource FluentTextTertiaryBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+        </Style>
+
+        <!-- 导出参数面板：下拉项 -->
+        <Style x:Key="ParamComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="3" Margin="4,0" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource FluentControlHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource FluentAccentLightBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 导出参数面板：下拉框 -->
+        <Style x:Key="ParamComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="MinWidth" Value="112" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource FluentTextPrimaryBrush}" />
+            <Setter Property="Background" Value="{StaticResource FluentControlBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource FluentControlBorderBrush}" />
+            <Setter Property="Padding" Value="10,0,26,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ParamComboBoxItemStyle}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border x:Name="bd" CornerRadius="4" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" />
+                            <ToggleButton Focusable="False" ClickMode="Press" Background="Transparent"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border Background="Transparent">
+                                            <TextBlock Text="&#xE70D;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"
+                                                       Foreground="{StaticResource FluentTextSecondaryBrush}" />
+                                        </Border>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" Margin="{TemplateBinding Padding}"
+                                              HorizontalAlignment="Left" VerticalAlignment="Center" IsHitTestVisible="False" />
+                            <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True"
+                                   Focusable="False" PopupAnimation="Fade">
+                                <Border Background="{StaticResource FluentCardBackgroundBrush}" BorderBrush="{StaticResource FluentControlBorderBrush}"
+                                        BorderThickness="1" CornerRadius="4" Margin="0,3,0,0" Padding="0,4"
+                                        MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                        MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <ScrollViewer>
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource FluentControlBorderHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource FluentAccentBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#F5F5F5" />
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#E5E5E5" />
+                                <Setter Property="Foreground" Value="{StaticResource FluentTextDisabledBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- 导出参数面板：滑块与复选框 -->
+        <Style x:Key="ParamSliderStyle" TargetType="Slider">
+            <Setter Property="Width" Value="130" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="IsSnapToTickEnabled" Value="True" />
+            <Setter Property="TickFrequency" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource FluentAccentBrush}" />
+        </Style>
+
+        <Style x:Key="ParamCheckBoxStyle" TargetType="CheckBox">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Foreground" Value="{StaticResource FluentTextPrimaryBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
     </Window.Resources>
 
     <Grid Margin="16,12,16,12" AllowDrop="True">
@@ -419,6 +537,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
@@ -461,8 +580,107 @@
                 </StackPanel>
             </Border>
 
+            <!-- 导出参数：跟随目标格式切换，开始转换时按这里的设置导出 -->
+            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0" Padding="16,10,16,12"
+                    Visibility="{Binding IsExportPanelVisible, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                <StackPanel>
+                    <DockPanel LastChildFill="False">
+                        <TextBlock DockPanel.Dock="Left" Style="{StaticResource CaptionTextStyle}" Text="导出参数" VerticalAlignment="Center" />
+                        <TextBlock DockPanel.Dock="Left" Text="应用到本次转为该格式的任务" FontSize="12" Margin="10,0,0,0"
+                                   Foreground="{StaticResource FluentTextTertiaryBrush}" VerticalAlignment="Center" />
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Style="{StaticResource SubtleButtonStyle}" Content="恢复默认" Height="28" Padding="8,0" FontSize="12"
+                                    ToolTip="恢复为设置工厂中的预设值" Command="{Binding ResetExportParametersCommand}" />
+                            <Button Style="{StaticResource SubtleButtonStyle}" Content="{Binding ExportPanelToggleText}" Height="28" Padding="8,0" FontSize="12" Margin="4,0,0,0"
+                                    Command="{Binding ToggleExportPanelCommand}" />
+                        </StackPanel>
+                    </DockPanel>
+
+                    <TextBlock Text="{Binding ExportParameters.Summary}" FontSize="12" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"
+                               Foreground="{StaticResource FluentTextSecondaryBrush}"
+                               Visibility="{Binding IsExportPanelExpanded, Converter={StaticResource BoolToVisibility}, ConverterParameter=Visible;Collapsed}" />
+
+                    <WrapPanel Orientation="Horizontal" Margin="0,8,0,-4" IsEnabled="{Binding IsNotConverting}" DataContext="{Binding ExportParameters}"
+                               Visibility="{Binding IsExportPanelExpanded, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                        <!-- 画质 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasQuality, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="画质" />
+                            <Slider Style="{StaticResource ParamSliderStyle}" Minimum="{Binding QualityMinimum}" Maximum="{Binding QualityMaximum}"
+                                    Value="{Binding Quality, Mode=TwoWay}" />
+                            <TextBlock Text="{Binding Quality}" Width="32" FontSize="12" FontWeight="SemiBold" TextAlignment="Right" VerticalAlignment="Center"
+                                       Foreground="{StaticResource FluentTextPrimaryBrush}" />
+                        </StackPanel>
+
+                        <!-- 编码速度 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasEncodingSpeed, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="编码速度" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" ItemsSource="{Binding EncodingSpeedOptions}"
+                                      SelectedValuePath="Value" DisplayMemberPath="Label" SelectedValue="{Binding EncodingSpeed, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- 画面 / 尺寸缩放 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasScale, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="{Binding ScaleLabel}" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" ItemsSource="{Binding ScaleOptions}"
+                                      SelectedValuePath="Value" DisplayMemberPath="Label" SelectedValue="{Binding Scale, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- 旋转 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasRotation, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="旋转" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" ItemsSource="{Binding RotationOptions}"
+                                      SelectedValuePath="Value" DisplayMemberPath="Label" SelectedValue="{Binding Rotation, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- 帧率 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasFramesPerSecond, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="帧率" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" MinWidth="80" ItemsSource="{Binding FramesPerSecondOptions}"
+                                      SelectedItem="{Binding FramesPerSecond, Mode=TwoWay}" />
+                            <TextBlock Style="{StaticResource ParamUnitStyle}" Text="帧/秒" />
+                        </StackPanel>
+
+                        <!-- 保留音频 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasAudioToggle, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <CheckBox Style="{StaticResource ParamCheckBoxStyle}" Content="保留音频" IsChecked="{Binding EnableAudio, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- 音频码率 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6" IsEnabled="{Binding AudioBitrateEnabled}"
+                                    Visibility="{Binding HasBitrate, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="音频码率" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" MinWidth="88" ItemsSource="{Binding BitrateOptions}"
+                                      SelectedItem="{Binding Bitrate, Mode=TwoWay}" />
+                            <TextBlock Style="{StaticResource ParamUnitStyle}" Text="kbps" />
+                        </StackPanel>
+
+                        <!-- 编码模式 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasEncodingMode, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="编码模式" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" MinWidth="132" ItemsSource="{Binding EncodingModeOptions}"
+                                      SelectedValuePath="Value" DisplayMemberPath="Label" SelectedValue="{Binding AudioEncodingMode, Mode=TwoWay}" />
+                        </StackPanel>
+
+                        <!-- 声道 -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,20,6"
+                                    Visibility="{Binding HasChannels, Converter={StaticResource BoolToVisibility}, ConverterParameter=Collapsed;Visible}">
+                            <TextBlock Style="{StaticResource ParamLabelStyle}" Text="声道" />
+                            <ComboBox Style="{StaticResource ParamComboBoxStyle}" ItemsSource="{Binding ChannelOptions}"
+                                      SelectedValuePath="Value" DisplayMemberPath="Label" SelectedValue="{Binding Channels, Mode=TwoWay}" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
             <!-- 转换列表 -->
-            <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0" Padding="16,12,16,12">
+            <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0" Padding="16,12,16,12">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -562,7 +780,7 @@
             </Border>
 
             <!-- 输出位置与开始 -->
-            <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
+            <Border Grid.Row="4" Style="{StaticResource CardBorderStyle}" Margin="0,12,0,0">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />

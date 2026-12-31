@@ -35,6 +35,8 @@ namespace FileConverter.ViewModels
         private readonly RelayCommand stopConversionCommand;
         private readonly RelayCommand showSettingsCommand;
         private readonly RelayCommand showDiagnosticsCommand;
+        private readonly RelayCommand toggleExportPanelCommand;
+        private readonly RelayCommand resetExportParametersCommand;
 
         private FormatCategoryInfo selectedCategory;
         private OutputFormatInfo selectedFormat;
@@ -44,6 +46,11 @@ namespace FileConverter.ViewModels
         private double overallProgress;
         private ConversionService batchService;
         private List<ConversionTaskItem> currentBatch = new List<ConversionTaskItem>();
+
+        // 每种目标格式各自记住一组本次会话内调整过的导出参数。
+        private readonly Dictionary<OutputType, ExportParameterSet> exportParametersByType = new Dictionary<OutputType, ExportParameterSet>();
+        private ExportParameterSet exportParameters;
+        private bool isExportPanelExpanded = true;
 
         public HomeViewModel()
         {
@@ -65,6 +72,8 @@ namespace FileConverter.ViewModels
             this.stopConversionCommand = new RelayCommand(this.StopConversion, this.CanStopConversion);
             this.showSettingsCommand = new RelayCommand(() => this.navigationService.Show(Pages.Settings));
             this.showDiagnosticsCommand = new RelayCommand(() => this.navigationService.Show(Pages.Diagnostics));
+            this.toggleExportPanelCommand = new RelayCommand(this.ToggleExportPanel, () => !this.IsConverting);
+            this.resetExportParametersCommand = new RelayCommand(this.ResetExportParameters, () => !this.IsConverting);
 
             this.SelectedCategory = this.Categories.Count > 0 ? this.Categories[0] : null;
 
@@ -127,8 +136,48 @@ namespace FileConverter.ViewModels
                 this.OnPropertyChanged();
 
                 this.ApplyFormatToPendingTasks(value.OutputType);
+
+                // 导出参数面板跟随当前选中的格式切换。
+                this.ExportParameters = this.GetExportParameters(value.OutputType);
             }
         }
+
+        /// <summary>
+        /// 当前选中格式对应的导出参数（画质、码率、缩放等），开始转换时应用到所有转为该格式的任务。
+        /// </summary>
+        public ExportParameterSet ExportParameters
+        {
+            get => this.exportParameters;
+
+            private set
+            {
+                if (this.SetProperty(ref this.exportParameters, value))
+                {
+                    this.OnPropertyChanged(nameof(this.IsExportPanelVisible));
+                }
+            }
+        }
+
+        public bool IsExportPanelVisible => this.ExportParameters != null && this.ExportParameters.HasParameters;
+
+        public bool IsExportPanelExpanded
+        {
+            get => this.isExportPanelExpanded;
+
+            private set
+            {
+                if (this.SetProperty(ref this.isExportPanelExpanded, value))
+                {
+                    this.OnPropertyChanged(nameof(this.ExportPanelToggleText));
+                }
+            }
+        }
+
+        public string ExportPanelToggleText => this.IsExportPanelExpanded ? "收起 ▴" : "展开 ▾";
+
+        public ICommand ToggleExportPanelCommand => this.toggleExportPanelCommand;
+
+        public ICommand ResetExportParametersCommand => this.resetExportParametersCommand;
 
         public string OutputFolder
         {
@@ -493,26 +542,7 @@ namespace FileConverter.ViewModels
         private ConversionPreset CreatePreset(ConversionTaskItem item, string outputFolder)
         {
             OutputType outputType = item.TargetOutputType;
-            Settings settings = this.settingsService.Settings;
-            ConversionPreset basePreset = null;
-
-            if (settings != null)
-            {
-                if (outputType == OutputType.Png && item.InputCategory == Helpers.InputCategoryNames.Document)
-                {
-                    basePreset = settings.GetPresetFromName("To Png (paged)");
-                }
-
-                if (basePreset == null)
-                {
-                    basePreset = settings.GetPresetFromName("To " + outputType);
-                }
-
-                if (basePreset == null)
-                {
-                    basePreset = settings.ConversionPresets.FirstOrDefault(candidate => candidate.OutputType == outputType);
-                }
-            }
+            ConversionPreset basePreset = this.FindBasePreset(outputType, item.InputCategory);
 
             ConversionPreset preset;
             if (basePreset != null)
@@ -525,6 +555,9 @@ namespace FileConverter.ViewModels
                 preset = new ConversionPreset("To " + outputType, outputType);
                 preset.OutputFileNameTemplate = "(p)(f)";
             }
+
+            // 用主界面上调整过的导出参数覆盖预设默认值。
+            this.GetExportParameters(outputType).ApplyTo(preset);
 
             if (!string.IsNullOrEmpty(outputFolder))
             {
@@ -539,6 +572,54 @@ namespace FileConverter.ViewModels
             }
 
             return preset;
+        }
+
+        private ConversionPreset FindBasePreset(OutputType outputType, string inputCategory)
+        {
+            Settings settings = this.settingsService.Settings;
+            if (settings == null)
+            {
+                return null;
+            }
+
+            if (outputType == OutputType.Png && inputCategory == Helpers.InputCategoryNames.Document)
+            {
+                return settings.GetPresetFromName("To Png (paged)");
+            }
+
+            ConversionPreset preset = settings.GetPresetFromName("To " + outputType);
+            if (preset != null)
+            {
+                return preset;
+            }
+
+            return settings.ConversionPresets.FirstOrDefault(candidate => candidate.OutputType == outputType);
+        }
+
+        private ExportParameterSet GetExportParameters(OutputType outputType)
+        {
+            ExportParameterSet parameters;
+            if (!this.exportParametersByType.TryGetValue(outputType, out parameters))
+            {
+                parameters = new ExportParameterSet(outputType, this.FindBasePreset(outputType, null));
+                this.exportParametersByType.Add(outputType, parameters);
+            }
+
+            return parameters;
+        }
+
+        private void ToggleExportPanel()
+        {
+            this.IsExportPanelExpanded = !this.IsExportPanelExpanded;
+        }
+
+        private void ResetExportParameters()
+        {
+            if (this.ExportParameters != null)
+            {
+                this.ExportParameters.Reset();
+                this.StatusMessage = "导出参数已恢复为设置工厂中的默认值。";
+            }
         }
 
         private void BatchService_ConversionJobsTerminated(object sender, ConversionJobsTerminatedEventArgs e)
@@ -804,6 +885,8 @@ namespace FileConverter.ViewModels
             this.clearTasksCommand.NotifyCanExecuteChanged();
             this.startConversionCommand.NotifyCanExecuteChanged();
             this.stopConversionCommand.NotifyCanExecuteChanged();
+            this.toggleExportPanelCommand.NotifyCanExecuteChanged();
+            this.resetExportParametersCommand.NotifyCanExecuteChanged();
         }
 
         private static string BuildOpenFileFilter()
